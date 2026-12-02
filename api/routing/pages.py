@@ -8,6 +8,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse
 
 from api.services.services import news_detail_service
+from logger import logger
 
 
 pages_router = APIRouter()
@@ -35,7 +36,9 @@ def news_page(code: str):
         news = news_detail_service(UUID(code))
     except (ValueError, HTTPException) as error:
         if isinstance(error, HTTPException) and error.status_code != 404:
+            logger.error(f'Ошибка загрузки новости {code}: {error}')
             raise
+        logger.info(f'Новость не найдена: {code}')
         return render_news_page(
             'Новость не найдена', 'Запрошенная новость не найдена.',
             '<h1>Новость не найдена</h1><p>Проверьте адрес или вернитесь к новостям на главной странице.</p>',
