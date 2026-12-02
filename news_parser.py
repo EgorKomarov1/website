@@ -11,20 +11,16 @@ base_url = 'https://orel-gym19.obr57.ru'
 
 news_paths = list()
 
-logger.info(f'Начало парсинга новостей: {base_url}')
+logger.info(f'Начало парсинга новостей')
 
 for page in range(1, 32):
     news_records = []
-    listing_url = base_url + '/news/?page=' + str(page)
-    logger.info(f'Загрузка страницы {page}: {listing_url}')
-    listing_response = requests.get(listing_url)
-    listing_soup = bs(listing_response.text, 'html.parser')
+    url = base_url + '/news/?page=' + str(page)
+    response = requests.get(url)
+    soup = bs(response.text, 'html.parser')
 
-    news_container = listing_soup.find('div', class_='news')
-    if news_container is None:
-        logger.error(f'На странице {page} не найден список новостей: {listing_url}')
+    news_container = soup.find('div', class_='news')
     news_items = news_container.find_all('div', class_='news__item')
-    logger.info(f'На странице {page} найдено новостей: {len(news_items)}')
 
     for news_item in news_items:
         news_link = news_item.find('a', class_='news__link')
@@ -37,7 +33,6 @@ for page in range(1, 32):
         article_content = article_soup.find('div', class_='wysiwyg_content')
 
         if article_content is None:
-            logger.warning(f'Новость пропущена: содержимое не найдено, URL={response.url}')
             continue
 
         image_urls = [
@@ -78,6 +73,5 @@ for page in range(1, 32):
     if news_rows:
         with engine.begin() as connection:
             insert_result = connection.execute(insert_news_query, news_rows)
-        logger.info(f'Запись новостей страницы {page} завершена')
 
-logger.info(f'Парсинг новостей завершён: {base_url}')
+logger.info(f'Парсинг новостей завершён')
