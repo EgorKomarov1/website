@@ -2,7 +2,7 @@ from database.db import engine, get_sql
 from logger import logger
 
 
-def get_news_repository(limit: int = 50, page: int = 1):
+def get_news_repository(limit: int = 5, page: int = 1):
     news_query = get_sql('select_news')
     offset = (page - 1) * limit
 

@@ -8,7 +8,7 @@ router = APIRouter()
 
 
 @router.get('/api/news', response_model=list[news_schema])
-def news_router(limit: int = Query(50, ge=1, le=1000),
+def news_router(limit: int = Query(10, ge=1, le=50),
                 page: int = Query(1, ge=1)):
     return news_service(limit=limit, page=page)
 
