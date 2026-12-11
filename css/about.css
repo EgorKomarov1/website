@@ -1,0 +1,29 @@
+.about-heading { padding: 32px 0 48px; background: var(--mint); }
+.about-back { margin: 0 0 32px; }
+.about-heading .eyebrow { margin-bottom: 14px; }
+.about-heading h1 { margin: 0; font: 600 clamp(40px, 5vw, 60px)/1.1 'Playfair Display', serif; letter-spacing: -.04em; }
+.about-intro { margin: 18px 0 0; color: var(--muted); font-size: 17px; }
+.about-details { padding-top: 56px; padding-bottom: 80px; }
+.about-details h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.15; }
+.school-names { display: grid; gap: 24px; margin: 30px 0 40px; max-width: 900px; }
+.about-page dt { margin-bottom: 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.about-page dd { margin: 0; overflow-wrap: anywhere; }
+.school-names dd { font-size: 17px; line-height: 1.7; }
+.about-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.info-card { min-width: 0; padding: 32px; border: 1px solid #e5e5e5; border-radius: 18px; background: #fff; }
+.info-card .eyebrow { margin-bottom: 12px; color: #1261d6; }
+.info-card h3 { margin: 0; font-size: 23px; line-height: 1.35; }
+.info-description { margin: 18px 0 0; color: var(--muted); line-height: 1.8; }
+.info-list { margin: 24px 0 0; }
+.info-list > div { padding: 16px 0; border-top: 1px solid var(--line); }
+.info-list a { color: #1261d6; text-underline-offset: 3px; }
+.info-list a:hover { text-decoration-thickness: 2px; }
+.info-list a:focus-visible { outline: 2px solid #1261d6; outline-offset: 4px; }
+.education-address { margin: 20px 0 0; padding: 18px 20px; border-radius: 10px; background: var(--mint); line-height: 1.7; }
+@media (max-width: 800px) {
+  .about-heading { padding: 24px 0 36px; }
+  .about-details { padding-top: 36px; padding-bottom: 48px; }
+  .about-info-grid { grid-template-columns: 1fr; }
+  .info-card { padding: 24px; }
+  .school-names dd { font-size: 16px; }
+}
